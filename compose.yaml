@@ -1,6 +1,9 @@
 services:
   little-whale:
-    build: .
+    build:
+      context: .
+      args:
+        PIP_INDEX_URL: "${PIP_INDEX_URL:-https://pypi.org/simple}"
     image: little-whale-web:local
     restart: unless-stopped
     init: true

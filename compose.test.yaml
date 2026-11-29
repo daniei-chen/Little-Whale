@@ -1,7 +1,10 @@
 # Isolated verification only. No published ports and no writable source mounts.
 services:
   verify:
-    build: .
+    build:
+      context: .
+      args:
+        PIP_INDEX_URL: "${PIP_INDEX_URL:-https://pypi.org/simple}"
     image: "little-whale-web:${VERIFY_TAG:-check}"
     command: ["python", "-m", "tests.docker_runner"]
     working_dir: /checks/web
@@ -19,6 +22,7 @@ services:
     environment:
       PYTHONPATH: /app:/checks/web
       PYTHONUSERBASE: /tmp/test-deps
+      PIP_INDEX_URL: "${PIP_INDEX_URL:-https://pypi.org/simple}"
     volumes:
       - ./web:/checks/web:ro
       - ./test/fixtures:/checks/test/fixtures:ro

@@ -38,7 +38,7 @@ else
     --mount "type=bind,src=$repo/web/app/static,dst=/src,readonly" \
     node:24-alpine node --check /src/app.js
 fi
-docker build -t "$image" .
+docker build --build-arg "PIP_INDEX_URL=${PIP_INDEX_URL:-https://pypi.org/simple}" -t "$image" .
 VERIFY_TAG="check-$revision" docker compose -p "$project" -f compose.test.yaml run --no-deps --name "$container" verify
 
 docker inspect --format 'user={{.Config.User}} read_only={{.HostConfig.ReadonlyRootfs}} published_ports={{json .HostConfig.PortBindings}} tmpfs={{json .HostConfig.Tmpfs}}' "$container"

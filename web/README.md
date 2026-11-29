@@ -34,6 +34,7 @@ curl http://127.0.0.1:8000/healthz
 | `BIND_ADDRESS` | `127.0.0.1` | Docker 发布端口的宿主机监听地址。 |
 | `PORT` | `8000` | 宿主机端口。 |
 | `BROWSER_ENABLED` | `true` | 允许 Chromium 备用解析；设为 `false` 后仅使用 HTTP 解析。 |
+| `PIP_INDEX_URL` | `https://pypi.org/simple` | 可选的可信 Python 包镜像源，仅影响构建下载；依赖版本仍按锁文件固定。 |
 
 Compose 限制单容器约 1.5 GiB 内存，浏览器并发 1、解析并发 2、媒体连接并发 8。建议服务器至少有 2 GiB 可用内存，实际占用需要结合平台页面测量。镜像含 Chromium，首次构建会下载浏览器及系统依赖，需能访问 PyPI、Debian 软件源和 Playwright 下载源。
 
