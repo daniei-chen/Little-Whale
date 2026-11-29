@@ -45,26 +45,7 @@ docker run -d --name "$container" --init --read-only \
   -e PYTHONPATH=/app:/checks/web -e PYTHONUSERBASE=/tmp/test-deps \
   "$image"
 
-docker exec -i "$container" python - <<'PY'
-import json
-import time
-import urllib.request
-for attempt in range(25):
-    try:
-        with urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3) as response:
-            data = json.load(response)
-        assert data['status'] == 'ok' and data['media_storage'] is False
-        break
-    except OSError:
-        if attempt == 24:
-            raise
-        time.sleep(1)
-for path, expected in [('/', b'id="parse-form"'), ('/static/app.js', b'parse-form'), ('/static/app.css', b'--blue')]:
-    with urllib.request.urlopen('http://127.0.0.1:8000' + path, timeout=5) as response:
-        assert response.status == 200 and expected in response.read()
-        assert response.headers['Cache-Control'] == 'no-store'
-print('Production container health, HTML, JS and CSS passed')
-PY
+docker exec -w /checks/web "$container" python -m tests.container_check
 
 # Test-only Python packages live in tmpfs and never alter the production image.
 docker exec -w /checks/web "$container" sh -c \
