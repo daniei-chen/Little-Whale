@@ -4,9 +4,9 @@ name: Web and Docker
 
 on:
   push:
-    paths: ['web/**', 'Dockerfile', 'compose.yaml', '.dockerignore', 'deploy/test-docker.sh', '.github/workflows/web.yml', 'test/fixtures/**']
+    paths: ['web/**', 'Dockerfile', 'compose*.yaml', '.dockerignore', 'deploy/test-docker.sh', '.github/workflows/web.yml', 'test/fixtures/**']
   pull_request:
-    paths: ['web/**', 'Dockerfile', 'compose.yaml', '.dockerignore', 'deploy/test-docker.sh', '.github/workflows/web.yml', 'test/fixtures/**']
+    paths: ['web/**', 'Dockerfile', 'compose*.yaml', '.dockerignore', 'deploy/test-docker.sh', '.github/workflows/web.yml', 'test/fixtures/**']
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,26 @@
+# Isolated verification only. No published ports and no writable source mounts.
+services:
+  verify:
+    build: .
+    image: "little-whale-web:${VERIFY_TAG:-check}"
+    command: ["python", "-m", "tests.docker_runner"]
+    working_dir: /checks/web
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    shm_size: 256m
+    mem_limit: 1536m
+    pids_limit: 256
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PYTHONPATH: /app:/checks/web
+      PYTHONUSERBASE: /tmp/test-deps
+    volumes:
+      - ./web:/checks/web:ro
+      - ./test/fixtures:/checks/test/fixtures:ro
+    healthcheck:
+      disable: true

@@ -10,6 +10,7 @@ case "$revision" in
 esac
 image="little-whale-web:check-$revision"
 container="little-whale-check-$$"
+project="whale-verify-$$"
 reports=${1:-"$repo/web/.artifacts/docker-check"}
 
 cleanup() {
@@ -21,6 +22,7 @@ cleanup() {
   mkdir -p "$reports"
   docker cp "$container:/tmp/ui-check/." "$reports/" 2>/dev/null || true
   docker rm -f "$container" >/dev/null 2>&1 || true
+  docker compose -p "$project" -f compose.test.yaml down >/dev/null 2>&1 || true
   exit "$result"
 }
 trap cleanup EXIT
@@ -37,20 +39,7 @@ else
     node:24-alpine node --check /src/app.js
 fi
 docker build -t "$image" .
-docker run -d --name "$container" --init --read-only \
-  --tmpfs /tmp:rw,size=512m,mode=1777 --shm-size 256m \
-  --memory 1536m --pids-limit 256 --cap-drop ALL \
-  --security-opt no-new-privileges:true \
-  --mount "type=bind,src=$repo,dst=/checks,readonly" \
-  -e PYTHONPATH=/app:/checks/web -e PYTHONUSERBASE=/tmp/test-deps \
-  "$image"
-
-docker exec -w /checks/web "$container" python -m tests.container_check
-
-# Test-only Python packages live in tmpfs and never alter the production image.
-docker exec -w /checks/web "$container" sh -c \
-  'python -m pip install --user --no-cache-dir -r requirements-dev.txt && python -m pip check && python -m pytest -q -p no:cacheprovider'
-docker exec -w /checks/web "$container" python -m tests.browser_smoke --screenshots /tmp/ui-check
+VERIFY_TAG="check-$revision" docker compose -p "$project" -f compose.test.yaml run --no-deps --name "$container" verify
 
 docker inspect --format 'user={{.Config.User}} read_only={{.HostConfig.ReadonlyRootfs}} published_ports={{json .HostConfig.PortBindings}} tmpfs={{json .HostConfig.Tmpfs}}' "$container"
 echo "Writable-layer changes (must be empty):"
