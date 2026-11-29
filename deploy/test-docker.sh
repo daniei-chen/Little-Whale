@@ -4,7 +4,10 @@ set -eu
 
 repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$repo"
-revision=$(git rev-parse --short=12 HEAD)
+revision=${WHALE_REVISION:-$(git rev-parse --short=12 HEAD)}
+case "$revision" in
+  ''|*[!a-zA-Z0-9_.-]*) echo "Invalid revision tag" >&2; exit 2 ;;
+esac
 image="little-whale-web:check-$revision"
 container="little-whale-check-$$"
 reports=${1:-"$repo/web/.artifacts/docker-check"}
