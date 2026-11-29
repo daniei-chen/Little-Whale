@@ -1,0 +1,23 @@
+services:
+  little-whale:
+    build: .
+    image: little-whale-web:local
+    restart: unless-stopped
+    init: true
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${PORT:-8000}:8000"
+    environment:
+      BROWSER_ENABLED: "${BROWSER_ENABLED:-true}"
+      ACCESS_PASSWORD: "${ACCESS_PASSWORD:-}"
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    shm_size: 256m
+    mem_limit: 1536m
+    pids_limit: 256
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: none

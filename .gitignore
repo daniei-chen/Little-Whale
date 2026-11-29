@@ -77,3 +77,12 @@ tools/build.config.ps1
 android/build/
 # Kotlin 编译产物（AGP 9 / KGP 新版本的默认输出目录）
 android/.kotlin/
+
+# Web development environments and local secrets
+.venv-web/
+__pycache__/
+.pytest_cache/
+.env
+web/.env
+web/.venv/
+web/.artifacts/

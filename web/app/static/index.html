@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="小鲸鱼网页版：粘贴抖音或小红书分享链接，预览视频、挑选图集，保存到自己的设备。媒体按需流式传输，不建立服务器媒体库。">
+  <meta name="theme-color" content="#f4f8fa">
+  <meta name="color-scheme" content="light">
+  <title>小鲸鱼 · 好内容，一贴就留住</title>
+  <link rel="icon" type="image/svg+xml" href="/static/whale.svg">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-6 6-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 2 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0" transform="translate(1 1)"/></symbol>
+    <symbol id="i-paste" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1.5"/><path d="M8 5H5v16h14V5h-3M8 11h8m-8 4h6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4Z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="m3 17 5-4 4 3 4-6 5 7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5Zm-4 9 3 3 5-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/></symbol>
+  </defs></svg>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="小鲸鱼首页"><img src="/static/whale.svg" width="44" height="44" alt=""><span>小鲸鱼<small>LITTLE WHALE</small></span><span class="edition">网页版</span></a>
+    <nav aria-label="主导航"><a class="nav-active" href="#workspace" aria-current="page">解析工作台</a><a href="#how-to">使用指南</a><a href="https://github.com/daniei-chen/Little-Whale" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav>
+    <span class="privacy-badge"><svg class="icon"><use href="#i-shield"/></svg>媒体不落盘</span>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="headline">
+      <div class="intro-content"><p class="eyebrow"><span></span>让分享链接，变得更有用</p><h1 id="headline">好内容，<span class="headline-accent">一贴就留住。</span></h1><p class="intro-copy">从分享链接到你的设备。预览视频、挑选图片，<br>把值得留下的内容，轻松保存。</p><div class="platforms"><span><i class="platform-icon douyin" aria-hidden="true">♪</i>抖音</span><span><i class="platform-icon xhs" aria-hidden="true">小红书</i>小红书</span><span class="platform-divider"></span><span class="muted">视频 / 图集</span></div></div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-dots"></div><div class="art-tile art-photo"><svg class="icon"><use href="#i-image"/></svg><span>捕捉每一份喜欢</span></div><div class="art-tile art-video"><div class="art-screen"><svg class="icon"><use href="#i-play"/></svg><span class="art-playline"></span></div><span>灵感，随时留存</span></div><div class="art-whale"><img src="/static/whale.svg" width="88" height="88" alt=""></div><div class="art-check"><svg class="icon"><use href="#i-check"/></svg>保存到本地</div></div>
+    </section>
+    <div class="workspace-label" id="workspace"><h2>解析工作台</h2><span class="service-status" id="service-status">正在检查服务</span></div>
+    <div class="workspace-grid">
+      <section class="parse-card" aria-labelledby="input-heading">
+        <div class="card-heading"><div class="heading-icon"><svg class="icon"><use href="#i-link"/></svg></div><div><h2 id="input-heading">从一条分享链接开始</h2><p>完整分享文案也可以，交给小鲸鱼来识别。</p></div></div>
+        <form id="parse-form">
+          <div class="input-shell"><label class="sr-only" for="share-text">分享链接或完整分享文案</label><textarea id="share-text" name="text" rows="4" maxlength="8192" placeholder="在这里粘贴抖音或小红书链接……&#10;&#10;也可以直接粘贴 App 中复制的整段分享文案。" required spellcheck="false" aria-describedby="input-tip"></textarea><div class="input-toolbar"><span id="detected-platform"><svg class="icon"><use href="#i-link"/></svg><span id="detected-label">自动识别平台</span></span><button type="button" class="text-button subtle" id="clear-input" hidden>清空</button></div></div>
+          <div class="input-actions"><button type="button" class="paste-button" id="paste"><svg class="icon"><use href="#i-paste"/></svg>从剪贴板粘贴</button><span class="keyboard-hint"><kbd id="modifier-key">Ctrl</kbd> + <kbd>Enter</kbd> 解析</span></div>
+          <button class="primary-button parse-button" type="submit" id="submit"><svg class="icon" id="submit-icon"><use href="#i-spark"/></svg><span class="spinner" id="spinner" hidden></span><span id="submit-label">开始解析</span></button>
+          <p class="input-tip" id="input-tip"><svg class="icon"><use href="#i-shield"/></svg>一次一条公开作品，媒体仅按需流式传输</p>
+        </form>
+        <div id="progress" class="progress" hidden><div class="progress-track"></div><div class="progress-copy"><p id="progress-copy" role="status">正在读取作品信息……</p><button type="button" class="text-button" id="cancel-parse">取消</button></div></div>
+        <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      </section>
+      <aside class="guide-card" id="how-to" aria-labelledby="guide-heading"><div class="guide-heading"><h2 id="guide-heading">三步，轻松保存</h2><span>HOW IT WORKS</span></div><ol class="steps"><li><span class="step-number">1</span><div><h3>复制分享链接</h3><p>打开抖音或小红书，点击作品的<br>「分享」并选择「复制链接」。</p></div></li><li><span class="step-number">2</span><div><h3>粘贴并解析</h3><p>将链接或分享文案粘贴到输入框，<br>点击开始解析，稍等片刻。</p></div></li><li><span class="step-number">3</span><div><h3>预览，然后下载</h3><p>直接播放视频，或挑选想要的图片，<br>保存到自己的设备。</p></div></li></ol><div class="guide-note"><svg class="icon"><use href="#i-clock"/></svg><p>链接过期了？<br><span>回到 App 重新复制分享链接即可。</span></p></div></aside>
+    </div>
+    <section id="results" class="result-card" aria-labelledby="result-title" tabindex="-1" hidden>
+      <div class="result-topline"><span class="success-label"><svg class="icon"><use href="#i-check"/></svg>解析完成</span><button class="text-button" id="clear" type="button">收起结果</button></div>
+      <div class="result-heading"><div><p class="result-platform" id="result-platform"></p><h2 id="result-title"></h2><p id="result-author" class="muted"></p></div><span class="result-kind" id="result-kind"></span></div>
+      <div id="warnings" class="warnings" hidden></div>
+      <div id="video-result" hidden><div class="video-stage"><video id="video" controls playsinline preload="metadata"></video></div><div class="video-bottom"><p class="media-help" id="video-help">若浏览器不支持此视频编码，可直接下载后播放。</p><a id="download-video" class="primary-button"><svg class="icon"><use href="#i-download"/></svg>下载视频</a></div></div>
+      <div id="gallery-result" hidden><div class="gallery-toolbar"><label class="select-all"><input id="select-all" type="checkbox" checked>全选 <span id="image-count"></span></label><button type="button" class="primary-button compact" id="download-selected">下载选中图片</button></div><div class="gallery" id="gallery"></div><p class="media-help gallery-help">点击图片放大预览。批量下载时，请允许浏览器保存多个文件；也可以逐张下载。</p></div>
+      <div class="result-footer"><p class="expiry" id="expiry"></p><button type="button" class="text-button" id="reparse">重新解析</button></div>
+    </section>
+    <section class="principles" aria-label="关于小鲸鱼"><div><span class="feature-icon"><svg class="icon"><use href="#i-download"/></svg></span><div><h2>你的设备，你的收藏</h2><p>预览后直接下载，图片视频不建立服务器副本。</p></div></div><div><span class="feature-icon"><svg class="icon"><use href="#i-clock"/></svg></span><div><h2>用完即走，轻轻松松</h2><p>结果仅在内存短暂保留，不创建解析历史。</p></div></div><div><span class="feature-icon"><svg class="icon"><use href="#i-image"/></svg></span><div><h2>视频图集，都能处理</h2><p>支持抖音与小红书，图集可自由勾选下载。</p></div></div></section>
+    <p class="usage-note">请尊重创作者的每一份用心，仅保存和使用自己有权使用的公开内容。</p>
+  </main>
+  <footer><a class="footer-brand" href="/">小鲸鱼 <span>Little Whale</span></a><span>让每一份喜欢，都有归处。</span><span>抖音 · 小红书</span></footer>
+  <dialog id="image-dialog" aria-labelledby="image-dialog-title"><div class="dialog-toolbar"><span id="image-dialog-title">图片预览</span><div><a class="dialog-download" id="download-large"><svg class="icon"><use href="#i-download"/></svg>下载图片</a><button class="dialog-close icon-button" id="close-dialog" aria-label="关闭预览"><svg class="icon"><use href="#i-close"/></svg></button></div></div><div class="dialog-stage"><button class="image-prev icon-button" id="image-prev" aria-label="上一张图片"><svg class="icon"><use href="#i-chevron"/></svg></button><img id="large-image" alt="作品图片放大预览"><button class="image-next icon-button" id="image-next" aria-label="下一张图片"><svg class="icon"><use href="#i-chevron"/></svg></button></div><p class="dialog-hint">左右切换图片 <span>·</span> Esc 关闭</p></dialog>
+</body>
+</html>

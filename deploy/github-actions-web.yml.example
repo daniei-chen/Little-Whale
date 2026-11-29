@@ -1,0 +1,28 @@
+# To enable, add this as .github/workflows/web.yml with a GitHub credential
+# authorized to write workflows. This template itself does not run Actions.
+name: Web and Docker
+
+on:
+  push:
+    paths: ['web/**', 'Dockerfile', 'compose.yaml', '.dockerignore', 'deploy/test-docker.sh', '.github/workflows/web.yml', 'test/fixtures/**']
+  pull_request:
+    paths: ['web/**', 'Dockerfile', 'compose.yaml', '.dockerignore', 'deploy/test-docker.sh', '.github/workflows/web.yml', 'test/fixtures/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build and verify read-only Docker container
+        run: sh deploy/test-docker.sh "$RUNNER_TEMP/whale-ui"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-ui-check
+          path: ${{ runner.temp }}/whale-ui
+          if-no-files-found: ignore

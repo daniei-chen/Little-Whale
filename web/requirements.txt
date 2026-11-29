@@ -1,0 +1,7 @@
+-c requirements.lock
+fastapi==0.141.1
+httpx==0.28.1
+httpcore==1.0.9
+anyio==4.16.0
+uvicorn==0.52.4
+playwright==1.65.2

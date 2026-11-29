@@ -1,0 +1,10 @@
+*
+!web/
+!web/requirements.txt
+!web/requirements.lock
+!web/app/
+!web/app/**
+**/__pycache__
+**/*.pyc
+**/.env
+**/.artifacts
