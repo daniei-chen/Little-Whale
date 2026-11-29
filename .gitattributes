@@ -1,0 +1,2 @@
+# Linux verification scripts must also work in archives exported on Windows.
+/deploy/*.sh text eol=lf
