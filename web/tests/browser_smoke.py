@@ -49,8 +49,18 @@ async def check(screenshots):
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 await page.goto("http://127.0.0.1:8767/", wait_until="networkidle")
-                await expect(page.locator("#headline")).to_contain_text("一贴就留住")
+                await expect(page.locator("#headline")).to_contain_text("一个链接，留住好内容")
                 await expect(page.locator("#service-status")).to_have_text("服务已就绪")
+                await expect(page.locator("#empty-state")).to_be_visible()
+                assert await page.locator("#submit").evaluate("e => e.getBoundingClientRect().bottom < innerHeight"), "Primary action below the first screen"
+                await page.locator("#help summary").first.click()
+                await expect(page.locator("#help details").first).to_have_attribute("open", "")
+                await page.locator("#help summary").first.click()
+                for width, height in [(320, 740), (390, 844), (768, 900), (1024, 768), (1280, 720), (1440, 1080)]:
+                    await page.set_viewport_size({"width": width, "height": height})
+                    await page.evaluate("window.scrollTo(0, 0)")
+                    assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Horizontal overflow at {width}px"
+                    assert await page.locator("#submit").evaluate("e => e.getBoundingClientRect().bottom < innerHeight"), f"Primary action below first screen at {width}px"
                 if screenshots:
                     await page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
 
@@ -66,6 +76,7 @@ async def check(screenshots):
                 await expect(page.locator("#detected-label")).to_have_text("已识别 · 小红书")
                 await page.locator("#share-text").press("Control+Enter")
                 await expect(page.locator("#gallery .image-card")).to_have_count(4)
+                await expect(page.locator("#empty-state")).to_be_hidden()
                 await page.wait_for_function("() => [...document.querySelectorAll('#gallery img')].every(i => i.complete && i.naturalWidth === 480)")
                 await expect(page.locator("#download-selected")).to_have_text("下载选中 4 张")
                 await page.locator("#gallery input").first.uncheck()
@@ -93,6 +104,10 @@ async def check(screenshots):
                 if screenshots:
                     await page.screenshot(path=str(screenshots / "mobile-gallery.png"), full_page=True)
                 await page.locator("#clear").click()
+                await expect(page.locator("#empty-state")).to_be_visible()
+                await page.locator("#clear-input").click()
+                await page.evaluate("window.scrollTo(0, 0)")
+                assert await page.locator("#submit").evaluate("e => e.getBoundingClientRect().bottom < innerHeight"), "Mobile primary action below the first screen"
                 if screenshots:
                     await page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
 
@@ -130,7 +145,7 @@ async def check(screenshots):
                 await expect(page.locator("#share-text")).to_have_value("")
                 await expect(page.locator("#detected-label")).to_have_text("自动识别平台")
                 assert not errors, errors
-                print("Browser smoke passed: desktop/mobile, error recovery, XHS/Douyin galleries, selection, viewer navigation, PNG/MP4 downloads, video metadata, cancel, clear; no JS errors.")
+                print("Browser smoke passed: desktop/mobile, visible primary action, help, empty state, error recovery, XHS/Douyin galleries, selection, viewer navigation, PNG/MP4 downloads, video metadata, cancel, clear; no JS errors.")
                 print("Chromium:", browser.version)
                 await context.close()
             finally:

@@ -61,6 +61,7 @@ function resetResult() {
   $("large-image").removeAttribute("src");
   $("image-dialog").close();
   $("results").hidden = true;
+  $("empty-state").hidden = false;
 }
 function selectedImages() {
   if (!current) return [];
@@ -122,6 +123,7 @@ function render(data) {
     if (!isVideo) updateSelection();
   }, data.expires_in * 1000);
   $("results").hidden = false;
+  $("empty-state").hidden = true;
   $("results").focus({ preventScroll: true });
   $("results").scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "start" });
 }
